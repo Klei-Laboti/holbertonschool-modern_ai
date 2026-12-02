@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Evaluate K-Means clustering quality across a range of k values."""
 from sklearn import metrics
-
 K_Means = __import__('2-k_means').K_Means
 
 
