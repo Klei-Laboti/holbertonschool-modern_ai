@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Evaluate K-Means clustering quality across a range of k values."""
 from sklearn import metrics
+
 K_Means = __import__('2-k_means').K_Means
 
 
 def optimal_k(X, max_clusters, random_state):
-    """Score K-Means for every k from 2 up to max_clusters.
+    """Score K-Means for every k between 2 and max_clusters.
 
     Two measures are collected. Inertia is the total squared distance
-    from each sample to its centroid, which always falls as k grows, so
-    it is read by looking for the elbow where the fall slows down. The
-    silhouette score compares how close each sample is to its own
-    cluster against the nearest other cluster, and there the highest
-    value wins.
+    between each sample and its centroid. It always falls as k grows,
+    so it is read by looking for the elbow where the drop slows down.
+    The silhouette score compares how close each sample sits to its
+    own cluster against the nearest other cluster, and there the
+    highest value wins.
 
     Args:
         X (numpy.ndarray): Tabular data of shape
